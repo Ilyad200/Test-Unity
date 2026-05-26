@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Drop Chestplate
   m_EditorClassIdentifier: Assembly-CSharp::DropEquipment
   _item: {fileID: 11400000, guid: fc6b8d9e9a3927a4ca24c7b1d833ba15, type: 2}
-  _dropChance: 0.05
+  _dropChance: 0.1
   _minQuantity: 1
   _maxQuantity: 1

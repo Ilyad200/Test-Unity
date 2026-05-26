@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Drop Axe
   m_EditorClassIdentifier: Assembly-CSharp::DropEquipment
   _item: {fileID: 11400000, guid: 9d88a1d4251241c4da610d828ae6ea90, type: 2}
-  _dropChance: 0.05
+  _dropChance: 0.1
   _minQuantity: 1
   _maxQuantity: 1

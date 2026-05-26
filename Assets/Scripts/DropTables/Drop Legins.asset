@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Drop Legins
   m_EditorClassIdentifier: Assembly-CSharp::DropEquipment
   _item: {fileID: 11400000, guid: 2c76f8d990fffcc4dadbf45c5aef6946, type: 2}
-  _dropChance: 0.05
+  _dropChance: 0.1
   _minQuantity: 1
   _maxQuantity: 1

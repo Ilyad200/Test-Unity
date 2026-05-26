@@ -165,7 +165,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f244030561e659a4eade8a021e649389, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatrolEnemy
-  stats: {fileID: 11400000, guid: f9b1e77b8db09ef428982c6169da2961, type: 2}
+  _stats: {fileID: 11400000, guid: f9b1e77b8db09ef428982c6169da2961, type: 2}
+  _deathSoundName: Death
   _patrolRadius: 12
   _threshold: 1
   _waitingTime: 1
@@ -240,7 +241,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b38f75530a8d5d740a3212cafa0a1045, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DetectionTrigger
-  _collider: {fileID: 0}
 --- !u!135 &3461432541323505347
 SphereCollider:
   m_ObjectHideFlags: 0

@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Drop Sword
   m_EditorClassIdentifier: Assembly-CSharp::DropEquipment
   _item: {fileID: 11400000, guid: ad1a215869dacd24697171b959d49a61, type: 2}
-  _dropChance: 0.05
+  _dropChance: 0.1
   _minQuantity: 1
   _maxQuantity: 1

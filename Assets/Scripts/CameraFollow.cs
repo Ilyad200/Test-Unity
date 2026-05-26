@@ -2,42 +2,42 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-    public float mouseSensitivity = 0.1f;
+    [SerializeField] private float _mouseSensitivity = 0.1f;
 
-    [SerializeField] private GameObject target;
-    [SerializeField] private float distance = 10f;
-    [SerializeField] private float minDistance = 5f;
-    [SerializeField] private float maxDistance = 20f;
+    [SerializeField] private GameObject _target;
+    [SerializeField] private float _distance = 10f;
 
-    public float minPitch = 0;
-    public float maxPitch = 60f;
+    [SerializeField] private float _minPitch = 0;
+    [SerializeField] private float _maxPitch = 60f;
 
-    public float rotationSmoothTime = 0.08f;
+    [SerializeField] private float _rotationSmoothTime = 0.08f;
 
-    private float xRotation;
-    private float yRotation;
-    private Vector3 currentRotation;
-    private Vector3 rotationSmoothVelocity;
+    private float _xRotation;
+    private float _yRotation;
+    private Vector3 _currentRotation;
+    private Vector3 _rotationSmoothVelocity;
 
-    private PlayerInputs input;
+    private PlayerInputs _input;
 
-    [SerializeField] private Camera camera;
+    [SerializeField] private Camera _camera;
 
     private void Awake()
     {
-        input = new PlayerInputs();
+        _input = new PlayerInputs();
 
+        GameManager.OnGamePaused += GameStateChanged;
         GameManager.OnInventoryUpdate += GameStateChanged;
         GameManager.OnPlayerLiveStatusUpdate += GameStateChanged;
+        GameManager.OnStatWindowUpdate += GameStateChanged;
     }
     void Start()
     {
-        xRotation = transform.rotation.x;
-        yRotation = transform.rotation.y;
+        _xRotation = transform.rotation.x;
+        _yRotation = transform.rotation.y;
     }
 
-    private void OnEnable() => input.Player.Enable();
-    private void OnDisable() => input.Player.Disable();
+    private void OnEnable() => _input.Player.Enable();
+    private void OnDisable() => _input.Player.Disable();
 
 
     void Update()
@@ -48,43 +48,42 @@ public class CameraFollow : MonoBehaviour
 
     void RotateCamera()
     {
-        Vector2 mouseDelta = input.Player.Look.ReadValue<Vector2>();
+        Vector2 mouseDelta = _input.Player.Look.ReadValue<Vector2>();
 
         if (mouseDelta.sqrMagnitude < 0.001f) return;
 
         float yaw = mouseDelta.x;
         float pitch = mouseDelta.y;
 
-        xRotation -= pitch * mouseSensitivity;
-        yRotation += yaw * mouseSensitivity;
+        _xRotation -= pitch * _mouseSensitivity;
+        _yRotation += yaw * _mouseSensitivity;
 
-        xRotation = Mathf.Clamp(xRotation, minPitch, maxPitch);
+        _xRotation = Mathf.Clamp(_xRotation, _minPitch, _maxPitch);
 
-        Vector3 targetEuler = new(xRotation, yRotation, 0f);
-
-        //currentRotation = Vector3.SmoothDamp(currentRotation, targetEuler, ref rotationSmoothVelocity, rotationSmoothTime);
-        //transform.rotation = Quaternion.Euler(currentRotation);
+        Vector3 targetEuler = new(_xRotation, _yRotation, 0f);
 
         transform.rotation = Quaternion.Euler(targetEuler);
     }
 
     void MoveCamera()
     {
-        transform.position = target.transform.position;
+        transform.position = _target.transform.position;
 
-        camera.transform.position = transform.position - camera.transform.forward * distance;
+        _camera.transform.position = transform.position - _camera.transform.forward * _distance;
     }
     private void GameStateChanged(bool lockCameraMove)
     {
         if (lockCameraMove)
-            input.Player.Disable();
+            _input.Player.Disable();
         else
-            input.Player.Enable();
+            _input.Player.Enable();
     }
 
     private void OnDestroy()
     {
+        GameManager.OnGamePaused -= GameStateChanged;
         GameManager.OnInventoryUpdate -= GameStateChanged;
         GameManager.OnPlayerLiveStatusUpdate -= GameStateChanged;
+        GameManager.OnStatWindowUpdate -= GameStateChanged;
     }
 }

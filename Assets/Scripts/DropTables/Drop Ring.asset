@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Drop Ring
   m_EditorClassIdentifier: Assembly-CSharp::DropEquipment
   _item: {fileID: 11400000, guid: 4a4e5a77a05f37347bb79a23b8e12e8e, type: 2}
-  _dropChance: 0.05
+  _dropChance: 0.1
   _minQuantity: 1
   _maxQuantity: 1

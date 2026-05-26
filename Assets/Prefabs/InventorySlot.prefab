@@ -637,8 +637,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c557628a8706ea4898fd922f505ca9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventorySlotUI
-  iconImage: {fileID: 9155803866642231205}
-  border: {fileID: 4334219414032577042}
-  nameText: {fileID: 4640332764434577693}
-  quantityText: {fileID: 3223772229753102779}
-  slotButton: {fileID: 1802715254960092028}
+  _iconImage: {fileID: 9155803866642231205}
+  _border: {fileID: 4334219414032577042}
+  _nameText: {fileID: 4640332764434577693}
+  _quantityText: {fileID: 3223772229753102779}
+  _slotButton: {fileID: 1802715254960092028}

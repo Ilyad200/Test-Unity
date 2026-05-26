@@ -5,17 +5,17 @@ using UnityEditor.ShaderGraph;
 using UnityEngine;
 using UnityEngine.UI;
 
-public abstract class HPBar : MonoBehaviour
+public class HPBar : MonoBehaviour
 {
-    [SerializeField] protected GameObject parent;
+    [SerializeField] protected GameObject _parent;
 
 
-    protected IHealthProvider healthProvider;
-    protected float maxWidth;
-    public RectTransform fillRect;
-    public RectTransform backFillRect;
-    public Image image;
-    public TextMeshProUGUI healthText;
+    protected IHealthProvider _healthProvider;
+    protected float _maxWidth;
+    [SerializeField] protected RectTransform _fillRect;
+    [SerializeField] protected RectTransform _backFillRect;
+    [SerializeField] protected Image _image;
+    [SerializeField] protected TextMeshProUGUI _healthText;
     protected float visualHP;
     protected float lerpSpeed = 2f;
 
@@ -23,30 +23,30 @@ public abstract class HPBar : MonoBehaviour
 
     protected virtual void Awake()
     {
-        if (parent == null) parent = transform.parent.gameObject;
+        if (_parent == null) _parent = transform.parent.gameObject;
 
-        healthProvider = parent.GetComponentInParent<IHealthProvider>();
+        _healthProvider = _parent.GetComponentInParent<IHealthProvider>();
 
-        maxWidth = fillRect.rect.width;
+        _maxWidth = _fillRect.rect.width;
     }
     protected virtual void Start()
     {
-        visualHP = healthProvider.MaxHP;
+        visualHP = _healthProvider.MaxHP;
     }
 
     protected void OnEnable()
     {
-        healthProvider.OnDamaged += Damaging;
-        healthProvider.OnHealed += Healing;
-        healthProvider.OnMaxHealthChanged += HealthChange;
-        healthProvider.OnRevived += Revived;
+        _healthProvider.OnDamaged += Damaging;
+        _healthProvider.OnHealed += Healing;
+        _healthProvider.OnMaxHealthChanged += HealthChange;
+        _healthProvider.OnRevived += Revived;
     }
     protected void OnDisable()
     {
-        healthProvider.OnDamaged += Damaging;
-        healthProvider.OnHealed -= Healing;
-        healthProvider.OnMaxHealthChanged -= HealthChange;
-        healthProvider.OnRevived -= Revived;
+        _healthProvider.OnDamaged -= Damaging;
+        _healthProvider.OnHealed -= Healing;
+        _healthProvider.OnMaxHealthChanged -= HealthChange;
+        _healthProvider.OnRevived -= Revived;
     }
 
     protected void Revived(float current, float max)
@@ -54,10 +54,10 @@ public abstract class HPBar : MonoBehaviour
         if (animationCoroutine != null) StopCoroutine(animationCoroutine);
         visualHP = current;
         float percent = current / max;
-        fillRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, maxWidth * percent);
-        backFillRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, maxWidth * percent);
+        _fillRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _maxWidth * percent);
+        _backFillRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _maxWidth * percent);
 
-        healthText.text = $"{Mathf.CeilToInt(current)}/{max}";
+        _healthText.text = $"{Mathf.CeilToInt(current)}/{max}";
     }
 
     protected void HealthChange(float current, float max)
@@ -65,28 +65,26 @@ public abstract class HPBar : MonoBehaviour
         float percent = current / max;
         if (current <= visualHP)
         {
-            fillRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, maxWidth * percent);
+            _fillRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _maxWidth * percent);
         }
         else
         {
-            backFillRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, maxWidth * percent);
+            _backFillRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _maxWidth * percent);
         }
 
-        healthText.text = $"{Mathf.CeilToInt(current)}/{max}";
+        _healthText.text = $"{Mathf.CeilToInt(current)}/{max}";
 
         if (animationCoroutine != null) StopCoroutine(animationCoroutine);
         animationCoroutine = StartCoroutine(SmoothDepletion(current, max));
     }
     protected void Healing(HealEventArgs args)
     {
-        //Debug.Log("[HPBar] Healing {" + args.CurrentHP + "}");
-        image.color = new Color(0, 0.8f, 0);
+        _image.color = new Color(0, 0.8f, 0);
         HealthChange(args.CurrentHP, args.MaxHP);
     }
     protected void Damaging(DamageEventArgs args)
     {
-        //Debug.Log("[HPBar] Damaging {" + args.CurrentHP + "}");
-        image.color = Color.darkRed;
+        _image.color = Color.darkRed;
         HealthChange(args.CurrentHP, args.MaxHP);
     }
 
@@ -113,17 +111,11 @@ public abstract class HPBar : MonoBehaviour
 
         if (isHealing)
         {
-            fillRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, maxWidth * percent);
+            _fillRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _maxWidth * percent);
         }
         else
         {
-            backFillRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, maxWidth * percent);
+            _backFillRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _maxWidth * percent);
         }
-
-        //backFillRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, maxWidth * percent);
-        //if (fillRect != null && isHealing)
-        //{
-        //    fillRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, maxWidth * percent);
-        //}
     }
 }

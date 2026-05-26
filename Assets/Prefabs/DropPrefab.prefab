@@ -128,6 +128,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldPickup
   inventoryRef: {fileID: 0}
+  _pickupSoundName: Pickup
 --- !u!54 &6736501114969951098
 Rigidbody:
   m_ObjectHideFlags: 0

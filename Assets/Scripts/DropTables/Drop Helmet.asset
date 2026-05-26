@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Drop Helmet
   m_EditorClassIdentifier: Assembly-CSharp::DropEquipment
   _item: {fileID: 11400000, guid: a8ca4949ae7ea3e4cabe10c5301ac551, type: 2}
-  _dropChance: 0.05
+  _dropChance: 0.1
   _minQuantity: 1
   _maxQuantity: 1

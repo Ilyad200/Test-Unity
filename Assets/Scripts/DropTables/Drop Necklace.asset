@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Drop Necklace
   m_EditorClassIdentifier: Assembly-CSharp::DropEquipment
   _item: {fileID: 11400000, guid: aaae7d6042629884ab4e7f8438496313, type: 2}
-  _dropChance: 0.05
+  _dropChance: 0.1
   _minQuantity: 1
   _maxQuantity: 1

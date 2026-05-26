@@ -406,12 +406,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea8774ad0ed715346aaeb0c95d8665e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHPBar
-  fillRect: {fileID: 354479981269411725}
-  backFillRect: {fileID: 252033309840230401}
-  image: {fileID: 2768532847441661688}
-  healthText: {fileID: 168547213877376636}
-  yOffset: 1
-  camera: {fileID: 0}
+  _parent: {fileID: 0}
+  _fillRect: {fileID: 354479981269411725}
+  _backFillRect: {fileID: 252033309840230401}
+  _image: {fileID: 2768532847441661688}
+  _healthText: {fileID: 168547213877376636}
+  _yOffset: 1
+  _camera: {fileID: 0}
 --- !u!1 &6764768815562017247
 GameObject:
   m_ObjectHideFlags: 0

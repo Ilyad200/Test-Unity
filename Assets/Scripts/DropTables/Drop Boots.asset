@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Drop Boots
   m_EditorClassIdentifier: Assembly-CSharp::DropEquipment
   _item: {fileID: 11400000, guid: 90289ee97c296584e9baa341b791e6da, type: 2}
-  _dropChance: 0.05
+  _dropChance: 0.1
   _minQuantity: 1
   _maxQuantity: 1

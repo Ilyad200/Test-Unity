@@ -30,16 +30,16 @@ public class Inventory : MonoBehaviour
     {
         for (int i = 0; i < _capacity; i++)
             _slots.Add(new InventorySlot());
-
-        //Debug.Log($"[Inventory] capacity: {_capacity}; slots count: {_slots.Count}");
     }
     private void OnEnable()
     {
         EventBroker.OnItemEquip += EquipItem;
+        EventBroker.OnItemUnequip += UnequipItem;
     }
     private void OnDisable()
     {
         EventBroker.OnItemEquip -= EquipItem;
+        EventBroker.OnItemUnequip -= UnequipItem;
     }
 
     public bool AddItem(IItem newItem, int amount = 1)
@@ -49,20 +49,17 @@ public class Inventory : MonoBehaviour
         
         if (newItem.IsStackable && newItem is not IEquipment)
         {
-            // 1. Ищем существующий стек
             for (int i = 0; i < _slots.Count; i++)
             {
                 if (!_slots[i].IsEmpty && _slots[i].Item.Id == newItem.Id)
                 {
                     _slots[i].Quantity += amount;
                     OnSlotUpdated?.Invoke(i);
-                    //Debug.Log($"[Инвентарь] Добавлено {amount}x {newItem.Name}. Всего: {_slots[i].Quantity}");
                     return true;
                 }
             }
         }
         
-        // 2. Ищем пустой слот
         for (int i = 0; i < _slots.Count; i++)
         {
             if (_slots[i].IsEmpty)
@@ -70,18 +67,12 @@ public class Inventory : MonoBehaviour
                 _slots[i].Item = newItem;
                 _slots[i].Quantity = amount;
                 OnSlotUpdated?.Invoke(i);
-                //Debug.Log($"[Инвентарь] Добавлено {amount}x {newItem.Name}. Всего: {_slots[i].Quantity}");
-
-                if (newItem is IEquipment equipment)
-                {
-                    //Debug.Log($"[Инвентарь] {equipment.Name} {(equipment.IsEquipped ? "is equiped" : "not equiped")}");
-                }
 
                 return true;
             }
         }
 
-        //Debug.LogWarning("[Инвентарь] Нет свободного места!");
+        Debug.LogWarning("[Инвентарь] Нет свободного места!");
         return false;
     }
 
@@ -96,21 +87,45 @@ public class Inventory : MonoBehaviour
     {
         if (_equipments.TryGetValue(equipment.Slot, out IEquipment curEquipment))
         {
-            if (curEquipment != null && curEquipment.InstanceId == equipment.InstanceId) return;
             curEquipment?.Unequip();
         }
         _equipments[equipment.Slot] = equipment;
         equipment.Equip();
-        //if (curEquipment != null) Debug.Log($"[Inventory] {curEquipment.Name} is unequip");
-        //Debug.Log($"[Inventory] {equipment.Name} is equip");
+    }
+    public void UnequipItem(IEquipment equipment)
+    {
+        _equipments[equipment.Slot] = null;
+        equipment.Unequip();
+    }
+    public int GetItemsCount(string id)
+    {
+        int count = 0;
+        foreach (var slot in _slots)
+        {
+            if (slot.IsEmpty) continue;
+            if (slot.Item.Id == id)
+            {
+                count += slot.Quantity;
+            }
+        }
+        return count;
     }
 
     public void ClearInventory()
     {
         _slots.Clear();
-        Debug.Log($"[Inventory] slots count befor: {_slots.Count}");
         for (int i = 0; i < _capacity; i++)
             _slots.Add(new InventorySlot());
-        Debug.Log($"[Inventory] slots count after: {_slots.Count}");
+        _equipments = new()
+        {
+            { EquipmentSlot.Helmet, null },
+            { EquipmentSlot.Chestplate, null },
+            { EquipmentSlot.Gauntlet, null },
+            { EquipmentSlot.Legins, null },
+            { EquipmentSlot.Boots, null },
+            { EquipmentSlot.Accessory, null },
+            { EquipmentSlot.RightArm, null },
+            { EquipmentSlot.LeftArm, null }
+        };
     }
 }

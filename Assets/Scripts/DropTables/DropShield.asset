@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: DropShield
   m_EditorClassIdentifier: Assembly-CSharp::DropEquipment
   _item: {fileID: 11400000, guid: 596bccb937a17644d99df531f4a4ebcb, type: 2}
-  _dropChance: 0.05
+  _dropChance: 0.1
   _minQuantity: 1
   _maxQuantity: 1
